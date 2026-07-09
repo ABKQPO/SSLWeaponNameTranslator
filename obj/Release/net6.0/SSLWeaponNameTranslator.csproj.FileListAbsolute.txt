@@ -1,0 +1,12 @@
+E:\Github\ShellShockLivePlugins\SSLWeaponNameTranslator\bin\Release\net6.0\SSLWeaponNameTranslator.deps.json
+E:\Github\ShellShockLivePlugins\SSLWeaponNameTranslator\bin\Release\net6.0\SSLWeaponNameTranslator.dll
+E:\Github\ShellShockLivePlugins\SSLWeaponNameTranslator\bin\Release\net6.0\SSLWeaponNameTranslator.pdb
+E:\Github\ShellShockLivePlugins\SSLWeaponNameTranslator\obj\Release\net6.0\SSLWeaponNameTranslator.csproj.AssemblyReference.cache
+E:\Github\ShellShockLivePlugins\SSLWeaponNameTranslator\obj\Release\net6.0\SSLWeaponNameTranslator.GeneratedMSBuildEditorConfig.editorconfig
+E:\Github\ShellShockLivePlugins\SSLWeaponNameTranslator\obj\Release\net6.0\SSLWeaponNameTranslator.AssemblyInfoInputs.cache
+E:\Github\ShellShockLivePlugins\SSLWeaponNameTranslator\obj\Release\net6.0\SSLWeaponNameTranslator.AssemblyInfo.cs
+E:\Github\ShellShockLivePlugins\SSLWeaponNameTranslator\obj\Release\net6.0\SSLWeaponNameTranslator.csproj.CoreCompileInputs.cache
+E:\Github\ShellShockLivePlugins\SSLWeaponNameTranslator\obj\Release\net6.0\SSLWeaponNameTranslator.dll
+E:\Github\ShellShockLivePlugins\SSLWeaponNameTranslator\obj\Release\net6.0\refint\SSLWeaponNameTranslator.dll
+E:\Github\ShellShockLivePlugins\SSLWeaponNameTranslator\obj\Release\net6.0\SSLWeaponNameTranslator.pdb
+E:\Github\ShellShockLivePlugins\SSLWeaponNameTranslator\obj\Release\net6.0\ref\SSLWeaponNameTranslator.dll
