@@ -1,0 +1,9 @@
+ShellShock Live ZH-CN lazy package
+
+Prerequisite: BepInEx 6 IL2CPP has already been installed in the ShellShock Live game directory.
+
+Extract this archive directly into the ShellShock Live game directory.
+The archive contains the required BepInEx\plugins\SSLWeaponNameTranslator and
+BepInEx\plugins\SSLChineseFontRuntime folders.
+
+The Chinese font file must stay beside SSLChineseFontRuntime.dll.
