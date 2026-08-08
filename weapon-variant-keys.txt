@@ -1,0 +1,442 @@
+Bolt
+Lightning
+2012
+3D-Bomb
+2x3D
+3x3D
+Acid Rain
+Acid Hail
+M4
+M16
+AK-47
+Portal Gun
+ASHPD
+BFG-1000
+BFG-9000
+Bumper Bombs
+Bumper Array
+Bumper Assault
+Pepper
+Salt and Pepper
+Paprika
+Cayenne
+Builder
+MegaBuilder
+Construction
+Relocator
+Displacement Bomb
+Early Bird
+Early Worm
+Recruiter
+Enroller
+Enlister
+Rocket Fire
+Rocket Cluster
+Flurry
+Health Aura
+Health Aura+
+Health Aura++
+Drone
+Heavy Drone
+Permaroller
+Heavy Permaroller
+Taser
+Heavy Taser
+Homing Missile
+Homing Rockets
+Small Potion
+Medium Potion
+Large Potion
+Huge Potion
+Sausage
+Bratwurst
+Kielbasa
+Radar
+Sonar
+Lidar
+Confuser
+Super-Confuser
+Mega-Confuser
+Oddball
+Oddbomb
+X Attack
+O Attack
+UZI
+MP5
+P90
+Pentagram
+Pentaslam
+Botherer
+Tormentor
+Punisher
+PongSlam
+PyroSlam
+Fury
+Rage
+CensorBar
+RestrictedBar
+RedactedBar
+Kiss
+French Kiss
+Smooch
+CropDuster
+NoxiousDuster
+ToxicDuster
+Wanderer
+Double Wanderer
+Triple Wanderer
+Imploder
+Ultimate Imploder
+Tweeter
+Squawker
+Woofer
+One-Bounce
+Three-Bounce
+Five-Bounce
+Seven-Bounce
+Bounder
+Double Bounder
+Triple Bounder
+Palm
+Double Palm
+Triple Palm
+Bounsplode
+Double-Bounsplode
+Triple-Bounsplode
+Jumper
+Triple-Jumper
+Three-Ball
+Five-Ball
+Eleven-Ball
+TwentyFive-Ball
+Cactus
+Cactus Strike
+Minions
+Many-Minions
+Square
+Hexagon
+Octagon
+Gravies
+Gravits
+Rain
+Hail
+Partition
+Division
+Tangent Fire
+Tangent Attack
+Tangent Assault
+Shank
+Dagger
+Sword
+RapidFire
+Shotgun
+Burst-Fire
+Gatling Gun
+Sinkhole
+Area Strike
+Area Attack
+Chunklet
+Chunker
+Battering Ram
+Double Ram
+Ram-Squad
+Double Ram-Squad
+Bounstrike
+Bounstream
+Bounstorm
+Chicken-Fling
+Chicken-Hurl
+Chicken-Launch
+Sunflower
+Helianthus
+Jack-o-Lantern
+Jack-o-Vomit
+Volcano
+Eruption
+Pinata
+Fiesta
+Clover
+Four Leaf Clover
+Zipper
+Double Zipper
+Zipper Quad
+Shockwave
+Sonic Pulse
+Ghost Bomb
+Ghostlets
+Boomerang
+BigBoomerang
+Bulger
+Big Bulger
+Earthquake
+Mega-Quake
+Tunneler
+Torpedoes
+Tunnel Strike
+MegaTunneler
+Sunburst
+Solar Flare
+Ringer
+Heavy Ringer
+Olympic Ringer
+Skeet
+Olympic Skeet
+Pinpoint
+Needles
+Pins and Needles
+Black Hole
+Cosmic Rift
+Asteroids
+Comets
+Asteroid Storm
+Shot
+Big Shot
+Heavy Shot
+Massive Shot
+Rainbow
+MegaRainbow
+Nuke
+MegaNuke
+Mini-Pinger
+Pinger
+Ping Flood
+Digger
+Mega-Digger
+Excavation
+Sprouter
+Blossom
+Jackpot
+Mega-Jackpot
+Ultra-Jackpot
+Lottery
+Throwing Star
+Multi-Star
+Ninja
+Back-Roller
+Heavy Back-Roller
+Back-Groller
+Roller
+Heavy Roller
+Groller
+Travelers
+Scavengers
+Jammer
+Jiver
+Rocker
+Fat Stacks
+Dolla Bills
+Make-It-Rain
+Sniper
+Sub-Sniper
+SmartSnipe
+Hidden Blade
+Secret Blade
+Concealed Blade
+Rampage
+Riot
+Mad Birds
+Furious Birds
+Livid Birds
+Grenade
+Tri-Nade
+Multi-Nade
+Grenade Storm
+Dead Weight
+Dead Riser
+Shadow
+Darkshadow
+Deathshadow
+Water Balloon
+Water Trio
+Water Fight
+Quicksand
+Desert
+Glock
+M9
+Desert Eagle
+Fountain
+Waterworks
+Sprinkler
+StarFire
+Shooting Star
+Disco Ball
+Groovy Ball
+Stream
+Creek
+River
+Tsunami
+Baby Seagull
+Seagull
+Mama Seagull
+Horizon
+Sweeper
+Penetrator
+Penetrator v2
+Dual-Roller
+Spreader
+Flattener
+Wall
+Fortress
+Funnel
+Air Strike
+Helicopter Strike
+AC-130
+Artillery
+Arrow
+Bow & Arrow
+Flaming Arrow
+Napalm
+Heavy Napalm
+FireStorm
+Stone
+Boulder
+Fireball
+Flintlock
+Blunderbuss
+Spotter
+Spotter XL
+Spotter XXL
+Flame
+Blaze
+Inferno
+Fireworks
+Grand Finale
+Pyrotechnics
+Beacon
+Beaconator
+Carpet Bomb
+Carpet Fire
+Incendiary Bombs
+Kernels
+Popcorn
+Burnt Popcorn
+Tadpoles
+Frogs
+Bullfrog
+Train
+Express
+Flasher
+Strobie
+Rave
+BreakerMadness
+BreakerMania
+Cat
+Kittens
+SuperCat
+Cats and Dogs
+Moons
+Orbitals
+Sillyballs
+Wackyballs
+Crazyballs
+Wacky Cluster
+Kooky Cluster
+Crazy Cluster
+Snake
+Python
+Cobra
+Shrapnel
+Shredders
+Magnets
+Attractoids
+God Rays
+Deity
+Pixel
+Mega-Pixel
+Super-Pixel
+Ultra-Pixel
+Laser Beam
+Great Beam
+Ultra Beam
+Master Beam
+Spaz
+Spazzer
+Spaztastic
+Sticky Bomb
+Sticky Trio
+Mine Layer
+Sticky Rain
+Mini-Turret
+TurretMob
+Kamikaze
+Suicide Bomber
+Flower
+Bouquet
+Counter 3000
+Counter 4000
+Counter 5000
+Counter 6000
+Synclets
+Super-Synclets
+Bouncy Ball
+Super Ball
+Spiker
+Super Spiker
+Splitter
+Double-Splitter
+Super-Splitter
+SplitterChain
+Breaker
+Double-Breaker
+Super-Breaker
+BreakerChain
+Static
+Static Link
+Static Chain
+Puzzler
+Deceiver
+Baffler
+Fighter Jet
+Heavy Jet
+Hover-Ball
+Heavy Hover-Ball
+Driller
+Slammer
+Saw Blade
+Rip Saw
+Diamond Blade
+Guppies
+Minnows
+Goldfish
+Needler
+Dual Needler
+Twinkler
+Sparkler
+Crackler
+Yin Yang
+Yin Yang Yong
+Chopper
+Apache
+Snowball
+Snowstorm
+Satellite
+UFO
+Mini-V
+Flying-V
+Fleet
+Heavy Fleet
+Super Fleet
+Squadron
+Wicked Witch
+Witches Broom
+Ghouls
+Banana
+Banana Split
+Banana Bunch
+SkullShot
+Skeleton
+Payload
+Magic Shower
+Summoner
+Mage
+Bee Hive
+Killer Bees
+Wasps
+Spider
+Tarantula
+Daddy Longlegs
+Black Widow
+Molehill
+Moles
+ShockShell
+ShockShell Trio

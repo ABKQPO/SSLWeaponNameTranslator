@@ -4,29 +4,144 @@ using System.IO;
 using System.Reflection;
 using System.Text;
 using BepInEx;
+using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
+using Il2CppInterop.Runtime;
+using Il2CppInterop.Runtime.Injection;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace SSLWeaponNameTranslator
 {
-    [BepInPlugin("codex.shellshocklive.weaponname.zhcn", "ShellShock Live Weapon Name ZH-CN", "1.0.5")]
+    [BepInPlugin("codex.shellshocklive.weaponname.zhcn", "ShellShock Live Weapon Name ZH-CN", "1.0.13")]
     public sealed class Plugin : BasePlugin
     {
         private static readonly Dictionary<string, string> Map = new Dictionary<string, string>(StringComparer.Ordinal);
+        private static readonly HashSet<string> WeaponVariantKeys = new HashSet<string>(StringComparer.Ordinal);
+        private static IReadOnlyDictionary<string, string> WeaponCanonicalKeys =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        private static IReadOnlyList<string> WeaponTextKeys = new string[0];
+        private static readonly Dictionary<string, string> GameLocalizationCache = new Dictionary<string, string>(StringComparer.Ordinal);
         private static readonly HashSet<string> Unmatched = new HashSet<string>(StringComparer.Ordinal);
+        private static Func<string, string, string> _gameLocalizationLookup;
         private static string _unmatchedPath;
         private Harmony _harmony;
+        private readonly HashSet<MethodBase> _patchedTextSetters = new HashSet<MethodBase>();
 
         public override void Load()
         {
             LoadMap();
+            LoadWeaponVariantKeys();
+            BindGameLocalizationLookup();
             _harmony = new Harmony("codex.shellshocklive.weaponname.zhcn");
             int patches = 0;
             patches += PatchTextProperty(typeof(TMP_Text));
             patches += PatchTmpSetText();
+            patches += PatchTmpRenderBoundary();
             patches += PatchTextProperty(typeof(UnityEngine.UI.Text));
-            Log.LogInfo("Loaded weapon name translator: entries=" + Map.Count + ", patches=" + patches);
+            patches += PatchTextProperty(typeof(UnityEngine.TextMesh));
+            patches += PatchCrateLootFlyer();
+            patches += PatchDailyTaskData();
+            patches += PatchDailyTaskUi();
+            StartExistingTextSweeper();
+            Log.LogInfo("Loaded weapon name translator: entries=" + Map.Count
+                + ", weaponKeys=" + WeaponVariantKeys.Count
+                + ", gameLocalization=" + (_gameLocalizationLookup == null ? "unavailable" : "bound")
+                + ", patches=" + patches);
+        }
+
+        private void StartExistingTextSweeper()
+        {
+            try
+            {
+                ClassInjector.RegisterTypeInIl2Cpp<ExistingTextSceneSweeper>();
+                ExistingTextSceneSweeper.Logger = Log;
+                ExistingTextSceneSweeper.InitializeStatic();
+                GameObject host = new GameObject("SSLWeaponNameTranslator_ExistingTextSceneSweeper");
+                UnityEngine.Object.DontDestroyOnLoad(host);
+                host.AddComponent(Il2CppType.Of<ExistingTextSceneSweeper>());
+            }
+            catch (Exception ex)
+            {
+                Log.LogWarning("Failed to start existing text scene sweeper: " + ex.Message);
+            }
+        }
+
+        private void LoadWeaponVariantKeys()
+        {
+            const string resourceSuffix = ".weapon-variant-keys.txt";
+            Assembly assembly = typeof(Plugin).Assembly;
+            string resourceName = null;
+            foreach (string name in assembly.GetManifestResourceNames())
+            {
+                if (name.EndsWith(resourceSuffix, StringComparison.Ordinal))
+                {
+                    resourceName = name;
+                    break;
+                }
+            }
+
+            if (resourceName == null)
+            {
+                Log.LogWarning("Embedded weapon variant key catalog not found.");
+                return;
+            }
+
+            using (Stream stream = assembly.GetManifestResourceStream(resourceName))
+            {
+                if (stream == null)
+                {
+                    Log.LogWarning("Embedded weapon variant key catalog could not be opened.");
+                    return;
+                }
+
+                foreach (string key in GameLocalizationPolicy.LoadWeaponKeys(stream))
+                    WeaponVariantKeys.Add(key);
+            }
+
+            WeaponCanonicalKeys = GameLocalizationPolicy.BuildCanonicalKeyMap(WeaponVariantKeys);
+            WeaponTextKeys = GameLocalizationPolicy.BuildWeaponTextKeys(WeaponVariantKeys);
+        }
+
+        private void BindGameLocalizationLookup()
+        {
+            Type type = AccessTools.TypeByName(GameLocalizationPolicy.TypeName);
+            if (type == null)
+            {
+                Log.LogWarning("Game localization type not found: " + GameLocalizationPolicy.TypeName);
+                return;
+            }
+
+            foreach (MethodInfo method in AccessTools.GetDeclaredMethods(type))
+            {
+                ParameterInfo[] parameters = method.GetParameters();
+                string[] parameterTypeNames = new string[parameters.Length];
+                for (int i = 0; i < parameters.Length; i++)
+                    parameterTypeNames[i] = parameters[i].ParameterType.FullName;
+
+                if (!GameLocalizationPolicy.IsLookupMethod(
+                    method.DeclaringType == null ? string.Empty : method.DeclaringType.FullName,
+                    method.Name,
+                    method.ReturnType.FullName,
+                    parameterTypeNames,
+                    method.IsStatic))
+                    continue;
+
+                try
+                {
+                    _gameLocalizationLookup = (Func<string, string, string>)method.CreateDelegate(
+                        typeof(Func<string, string, string>));
+                }
+                catch (Exception ex)
+                {
+                    Log.LogWarning("Game localization lookup binding failed: " + ex.Message);
+                }
+                return;
+            }
+
+            Log.LogWarning("Game localization lookup method not found: " + GameLocalizationPolicy.LookupMethodName);
         }
 
         private static void LoadMap()
@@ -248,6 +363,16 @@ namespace SSLWeaponNameTranslator
             Put("Bumpers", "反弹器");
             Put("BUMPERS", "反弹器");
             Put("bumpers", "反弹器");
+            Put("RapidFire", "极速射击");
+            Put("W_RapidFire", "极速射击");
+            Put("Buff", "增益");
+            Put("BUFF", "增益");
+            Put("Portal", "传送门");
+            Put("PORTAL", "传送门");
+            Put("Black Hole", "黑洞");
+            Put("BLACK HOLE", "黑洞");
+            Put("Target", "目标");
+            Put("TARGET", "目标");
             Put("CIRCLE BUMPER", "圆环反弹器");
             Put("Circle Bumper", "圆环反弹器");
             Put("Circular Bumper", "圆环反弹器");
@@ -300,13 +425,23 @@ namespace SSLWeaponNameTranslator
 
         private int PatchTextProperty(Type type)
         {
+            if (type == null || !TextComponentPatchPolicy.IsDirectTextSetterPatchTarget(type.FullName))
+                return 0;
+
             MethodInfo setter = type == null ? null : AccessTools.PropertySetter(type, "text");
             if (setter == null)
             {
                 Log.LogWarning("Text setter not found: " + (type == null ? "<null>" : type.FullName));
                 return 0;
             }
-            string prefixName = type == typeof(TMP_Text) ? nameof(TmpTextSetterPrefix) : nameof(UiTextSetterPrefix);
+            if (!_patchedTextSetters.Add(setter))
+                return 0;
+
+            string prefixName = typeof(TMP_Text).IsAssignableFrom(type)
+                ? nameof(TmpTextSetterPrefix)
+                : type == typeof(UnityEngine.TextMesh)
+                    ? nameof(TextMeshSetterPrefix)
+                    : nameof(UiTextSetterPrefix);
             _harmony.Patch(setter, prefix: new HarmonyMethod(typeof(Plugin), prefixName));
             return 1;
         }
@@ -331,6 +466,97 @@ namespace SSLWeaponNameTranslator
             return count;
         }
 
+        private int PatchCrateLootFlyer()
+        {
+            Type type = AccessTools.TypeByName(CrateLootPatchPolicy.FlyerTypeName);
+            if (type == null)
+            {
+                Log.LogWarning("CrateLootFlyer type not found.");
+                return 0;
+            }
+
+            int count = 0;
+            foreach (MethodInfo method in AccessTools.GetDeclaredMethods(type))
+            {
+                if (!CrateLootPatchPolicy.IsTextUpdateMethod(
+                    method.DeclaringType == null ? string.Empty : method.DeclaringType.FullName,
+                    method.Name,
+                    method.GetParameters().Length,
+                    method.IsStatic))
+                    continue;
+
+                _harmony.Patch(method, postfix: new HarmonyMethod(typeof(Plugin), nameof(CrateLootTextUpdatePostfix)));
+                count++;
+            }
+
+            if (count == 0)
+                Log.LogWarning("CrateLootFlyer text-update methods not found.");
+            else
+                Log.LogInfo("CrateLootFlyer text-update patches=" + count);
+            return count;
+        }
+
+        private int PatchDailyTaskData()
+        {
+            Type type = AccessTools.TypeByName(GameLocalizationPolicy.TaskDataTypeName);
+            if (type == null)
+            {
+                Log.LogWarning("Daily task data type not found.");
+                return 0;
+            }
+
+            int count = 0;
+            foreach (MethodInfo method in AccessTools.GetDeclaredMethods(type))
+            {
+                if (!GameLocalizationPolicy.IsTaskDescriptionMethod(
+                    method.DeclaringType == null ? string.Empty : method.DeclaringType.FullName,
+                    method.Name,
+                    method.ReturnType.FullName,
+                    method.IsStatic))
+                    continue;
+
+                _harmony.Patch(method, postfix: new HarmonyMethod(typeof(Plugin), nameof(DailyTaskDescriptionPostfix)));
+                count++;
+            }
+
+            if (count == 0)
+                Log.LogWarning("Daily task description methods not found.");
+            return count;
+        }
+
+        private int PatchDailyTaskUi()
+        {
+            Type type = AccessTools.TypeByName("MonoBehaviourPublicSiObBoSiBoUnique");
+            MethodInfo update = type == null ? null : AccessTools.Method(type, "Update");
+            if (update == null)
+            {
+                Log.LogWarning("DailyTaskMC Update method not found.");
+                return 0;
+            }
+
+            _harmony.Patch(update, postfix: new HarmonyMethod(typeof(Plugin), nameof(DailyTaskUiPostfix)));
+            return 1;
+        }
+
+        private int PatchTmpRenderBoundary()
+        {
+            foreach (MethodInfo method in AccessTools.GetDeclaredMethods(typeof(TMP_Text)))
+            {
+                if (!TextComponentPatchPolicy.IsTmpRenderBoundaryMethod(
+                    method.DeclaringType == null ? string.Empty : method.DeclaringType.FullName,
+                    method.Name,
+                    method.GetParameters().Length,
+                    method.IsStatic))
+                    continue;
+
+                _harmony.Patch(method, prefix: new HarmonyMethod(typeof(Plugin), nameof(TmpParseInputTextPrefix)));
+                return 1;
+            }
+
+            Log.LogWarning("TMP_Text.ParseInputText method not found.");
+            return 0;
+        }
+
         private static bool TmpTextSetterPrefix(TMP_Text __instance, ref string value)
         {
             value = Translate(value, GetHierarchyPath(__instance));
@@ -343,10 +569,107 @@ namespace SSLWeaponNameTranslator
             return true;
         }
 
+        private static bool TextMeshSetterPrefix(UnityEngine.TextMesh __instance, ref string value)
+        {
+            value = Translate(value, GetHierarchyPath(__instance));
+            return true;
+        }
+
         private static bool SetTextPrefix(TMP_Text __instance, ref string sourceText)
         {
             sourceText = Translate(sourceText, GetHierarchyPath(__instance));
             return true;
+        }
+
+        private static void TmpParseInputTextPrefix(TMP_Text __instance)
+        {
+            try
+            {
+                string current = __instance.m_text;
+                string translated = Translate(current, GetHierarchyPath(__instance));
+                if (!string.Equals(current, translated, StringComparison.Ordinal))
+                    __instance.m_text = translated;
+            }
+            catch
+            {
+            }
+        }
+
+        private static void CrateLootTextUpdatePostfix(object __instance)
+        {
+            try
+            {
+                UnityEngine.Component flyer = __instance as UnityEngine.Component;
+                TranslateTextHierarchy(flyer);
+            }
+            catch
+            {
+            }
+        }
+
+        private static void DailyTaskDescriptionPostfix(ref string __result)
+        {
+            try
+            {
+                __result = Translate(__result, string.Empty);
+            }
+            catch
+            {
+            }
+        }
+
+        private static void DailyTaskUiPostfix(object __instance)
+        {
+            try
+            {
+                TranslateTextHierarchy(__instance as UnityEngine.Component);
+            }
+            catch
+            {
+            }
+        }
+
+        private static void TranslateTextHierarchy(UnityEngine.Component rootComponent)
+        {
+            if (rootComponent == null || rootComponent.transform == null)
+                return;
+
+            List<UnityEngine.Transform> pending = new List<UnityEngine.Transform>();
+            pending.Add(rootComponent.transform);
+            for (int index = 0; index < pending.Count; index++)
+            {
+                UnityEngine.Transform current = pending[index];
+                TMP_Text tmp = current.GetComponent<TMP_Text>();
+                if (tmp != null)
+                    TranslateCurrentText(tmp);
+
+                UnityEngine.TextMesh textMesh = current.GetComponent<UnityEngine.TextMesh>();
+                if (textMesh != null)
+                    TranslateCurrentText(textMesh);
+
+                for (int childIndex = 0; childIndex < current.childCount; childIndex++)
+                {
+                    UnityEngine.Transform child = current.GetChild(childIndex);
+                    if (child != null)
+                        pending.Add(child);
+                }
+            }
+        }
+
+        private static void TranslateCurrentText(TMP_Text component)
+        {
+            string current = component.text;
+            string translated = Translate(current, GetHierarchyPath(component));
+            if (!string.Equals(current, translated, StringComparison.Ordinal))
+                component.text = translated;
+        }
+
+        private static void TranslateCurrentText(UnityEngine.TextMesh component)
+        {
+            string current = component.text;
+            string translated = Translate(current, GetHierarchyPath(component));
+            if (!string.Equals(current, translated, StringComparison.Ordinal))
+                component.text = translated;
         }
 
         private static string Translate(string text, string hierarchyPath)
@@ -359,19 +682,43 @@ namespace SSLWeaponNameTranslator
             if (Map.TryGetValue(text, out string translated))
                 return translated;
 
+            translated = GameLocalizationPolicy.TranslateTaskDescription(
+                text,
+                TranslateWeaponVariant,
+                TranslateTaskToken,
+                TranslateTaskToken);
+            if (!string.Equals(text, translated, StringComparison.Ordinal))
+                return translated;
+
+            translated = TranslateWeaponVariant(text);
+            if (!string.Equals(text, translated, StringComparison.Ordinal))
+                return translated;
+
             string trimmed = text.Trim();
-            if (trimmed.Length != text.Length && Map.TryGetValue(trimmed, out translated))
+            if (trimmed.Length != text.Length)
             {
-                int prefixLength = 0;
-                while (prefixLength < text.Length && char.IsWhiteSpace(text[prefixLength]))
-                    prefixLength++;
+                if (!Map.TryGetValue(trimmed, out translated))
+                {
+                    translated = TranslateWeaponVariant(trimmed);
+                }
+                if (!string.Equals(trimmed, translated, StringComparison.Ordinal))
+                {
+                    int prefixLength = 0;
+                    while (prefixLength < text.Length && char.IsWhiteSpace(text[prefixLength]))
+                        prefixLength++;
 
-                int suffixStart = text.Length - 1;
-                while (suffixStart >= 0 && char.IsWhiteSpace(text[suffixStart]))
-                    suffixStart--;
+                    int suffixStart = text.Length - 1;
+                    while (suffixStart >= 0 && char.IsWhiteSpace(text[suffixStart]))
+                        suffixStart--;
 
-                return text.Substring(0, prefixLength) + translated + text.Substring(suffixStart + 1);
+                    return text.Substring(0, prefixLength) + translated + text.Substring(suffixStart + 1);
+                }
             }
+
+            translated = GameLocalizationPolicy.ReplaceWeaponNamesInsideText(
+                text, WeaponTextKeys, TranslateWeaponVariant);
+            if (!string.Equals(text, translated, StringComparison.Ordinal))
+                return translated;
 
             if (text.Equals("Init", StringComparison.Ordinal))
                 return "初始化";
@@ -390,6 +737,38 @@ namespace SSLWeaponNameTranslator
 
             RecordUnmatched(text);
             return text;
+        }
+
+        private static string TranslateTaskToken(string source)
+        {
+            if (string.IsNullOrEmpty(source))
+                return source;
+
+            string translated;
+            if (Map.TryGetValue(source, out translated))
+                return translated;
+
+            string trimmed = source.Trim();
+            if (Map.TryGetValue(trimmed, out translated))
+                return translated;
+
+            translated = TranslateWeaponVariant(trimmed);
+            return string.Equals(trimmed, translated, StringComparison.Ordinal)
+                ? trimmed
+                : translated;
+        }
+
+        private static string TranslateWeaponVariant(string source)
+        {
+            string canonical = GameLocalizationPolicy.ResolveCanonicalWeaponKey(source, WeaponCanonicalKeys);
+            if (canonical == null)
+                return source;
+
+            if (Map.TryGetValue(canonical, out string translated))
+                return translated;
+
+            return GameLocalizationPolicy.TranslateWeaponKey(
+                source, WeaponCanonicalKeys, GameLocalizationCache, _gameLocalizationLookup);
         }
 
         private static string TranslateTurnCounter(string text)
@@ -633,6 +1012,185 @@ namespace SSLWeaponNameTranslator
                     return true;
             }
             return false;
+        }
+
+        public sealed class ExistingTextSceneSweeper : MonoBehaviour
+        {
+            public static ManualLogSource Logger;
+
+            private static bool _initialized;
+            private static float _nextSweepTime;
+            private static int _sweepCount;
+            private static int _lastSceneHandle = int.MinValue;
+
+            public ExistingTextSceneSweeper(IntPtr ptr) : base(ptr)
+            {
+            }
+
+            public static void InitializeStatic()
+            {
+                _initialized = true;
+                _lastSceneHandle = int.MinValue;
+                ResetSweepBudgetForScene();
+            }
+
+            public void Update()
+            {
+                TrySweep();
+            }
+
+            public static void TrySweep()
+            {
+                ResetSweepBudgetForScene();
+                if (!_initialized || _sweepCount >= ExistingTextSweepPolicy.MaxSweepsPerScene)
+                    return;
+                if (Time.realtimeSinceStartup < _nextSweepTime)
+                    return;
+
+                _sweepCount++;
+                _nextSweepTime = Time.realtimeSinceStartup + ExistingTextSweepPolicy.SweepIntervalSeconds;
+                int translated = ScanExistingText();
+                if (translated > 0 || _sweepCount == ExistingTextSweepPolicy.MaxSweepsPerScene)
+                {
+                    Logger?.LogInfo("Existing text scene sweep " + _sweepCount + "/"
+                        + ExistingTextSweepPolicy.MaxSweepsPerScene + ": translated=" + translated);
+                }
+            }
+
+            private static void ResetSweepBudgetForScene()
+            {
+                try
+                {
+                    Scene scene = SceneManager.GetActiveScene();
+                    if (scene.handle == _lastSceneHandle)
+                        return;
+
+                    _lastSceneHandle = scene.handle;
+                    _sweepCount = 0;
+                    _nextSweepTime = Time.realtimeSinceStartup + ExistingTextSweepPolicy.InitialDelaySeconds;
+                }
+                catch
+                {
+                    if (_nextSweepTime <= 0f)
+                        _nextSweepTime = Time.realtimeSinceStartup + ExistingTextSweepPolicy.InitialDelaySeconds;
+                }
+            }
+
+            private static int ScanExistingText()
+            {
+                return ScanTmpText() + ScanUiText() + ScanTextMesh();
+            }
+
+            private static int ScanTmpText()
+            {
+                int translated = 0;
+                try
+                {
+                    Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<UnityEngine.Object> objects =
+                        UnityEngine.Object.FindObjectsOfType(Il2CppType.Of<TMP_Text>(), true);
+                    foreach (UnityEngine.Object raw in objects)
+                    {
+                        try
+                        {
+                            TMP_Text component = raw == null ? null : raw.TryCast<TMP_Text>();
+                            if (component != null && TryTranslateExistingTmp(component))
+                                translated++;
+                        }
+                        catch
+                        {
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger?.LogWarning("Existing TMP text scene sweep failed: " + ex.Message);
+                }
+                return translated;
+            }
+
+            private static int ScanUiText()
+            {
+                int translated = 0;
+                try
+                {
+                    Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<UnityEngine.Object> objects =
+                        UnityEngine.Object.FindObjectsOfType(Il2CppType.Of<UnityEngine.UI.Text>(), true);
+                    foreach (UnityEngine.Object raw in objects)
+                    {
+                        try
+                        {
+                            UnityEngine.UI.Text component = raw == null ? null : raw.TryCast<UnityEngine.UI.Text>();
+                            if (component != null && TryTranslateExistingUiText(component))
+                                translated++;
+                        }
+                        catch
+                        {
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger?.LogWarning("Existing UI.Text scene sweep failed: " + ex.Message);
+                }
+                return translated;
+            }
+
+            private static int ScanTextMesh()
+            {
+                int translated = 0;
+                try
+                {
+                    Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<UnityEngine.Object> objects =
+                        UnityEngine.Object.FindObjectsOfType(Il2CppType.Of<UnityEngine.TextMesh>(), true);
+                    foreach (UnityEngine.Object raw in objects)
+                    {
+                        try
+                        {
+                            UnityEngine.TextMesh component = raw == null ? null : raw.TryCast<UnityEngine.TextMesh>();
+                            if (component != null && TryTranslateExistingTextMesh(component))
+                                translated++;
+                        }
+                        catch
+                        {
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger?.LogWarning("Existing TextMesh scene sweep failed: " + ex.Message);
+                }
+                return translated;
+            }
+
+            private static bool TryTranslateExistingTmp(TMP_Text component)
+            {
+                string current = component.text;
+                string translated = Translate(current, GetHierarchyPath(component));
+                if (!ExistingTextSweepPolicy.ShouldAssignTranslation(current, translated))
+                    return false;
+                component.text = translated;
+                return true;
+            }
+
+            private static bool TryTranslateExistingUiText(UnityEngine.UI.Text component)
+            {
+                string current = component.text;
+                string translated = Translate(current, GetHierarchyPath(component));
+                if (!ExistingTextSweepPolicy.ShouldAssignTranslation(current, translated))
+                    return false;
+                component.text = translated;
+                return true;
+            }
+
+            private static bool TryTranslateExistingTextMesh(UnityEngine.TextMesh component)
+            {
+                string current = component.text;
+                string translated = Translate(current, GetHierarchyPath(component));
+                if (!ExistingTextSweepPolicy.ShouldAssignTranslation(current, translated))
+                    return false;
+                component.text = translated;
+                return true;
+            }
         }
     }
 }
