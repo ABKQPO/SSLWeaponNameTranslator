@@ -10,6 +10,7 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="weapon-variant-keys.txt" />
+    <EmbeddedResource Include="weapon-localization-keys.txt" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="BepInEx.Core">

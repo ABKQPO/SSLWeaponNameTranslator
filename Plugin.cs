@@ -15,10 +15,12 @@ using UnityEngine.SceneManagement;
 
 namespace SSLWeaponNameTranslator
 {
-    [BepInPlugin("codex.shellshocklive.weaponname.zhcn", "ShellShock Live Weapon Name ZH-CN", "1.0.13")]
+    [BepInPlugin("codex.shellshocklive.weaponname.zhcn", "ShellShock Live Weapon Name ZH-CN", "1.1.0")]
     public sealed class Plugin : BasePlugin
     {
         private static readonly Dictionary<string, string> Map = new Dictionary<string, string>(StringComparer.Ordinal);
+        private static IReadOnlyDictionary<string, string> RuntimeWeaponTranslations =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private static readonly HashSet<string> WeaponVariantKeys = new HashSet<string>(StringComparer.Ordinal);
         private static IReadOnlyDictionary<string, string> WeaponCanonicalKeys =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -27,11 +29,14 @@ namespace SSLWeaponNameTranslator
         private static readonly HashSet<string> Unmatched = new HashSet<string>(StringComparer.Ordinal);
         private static Func<string, string, string> _gameLocalizationLookup;
         private static string _unmatchedPath;
+        private static bool _runtimeWeaponExported;
+        private static ManualLogSource _logger;
         private Harmony _harmony;
         private readonly HashSet<MethodBase> _patchedTextSetters = new HashSet<MethodBase>();
 
         public override void Load()
         {
+            _logger = Log;
             LoadMap();
             LoadWeaponVariantKeys();
             BindGameLocalizationLookup();
@@ -48,6 +53,8 @@ namespace SSLWeaponNameTranslator
             StartExistingTextSweeper();
             Log.LogInfo("Loaded weapon name translator: entries=" + Map.Count
                 + ", weaponKeys=" + WeaponVariantKeys.Count
+                + ", runtimeWeaponTranslations=" + RuntimeWeaponTranslations.Count
+                + ", localizationKeys=" + WeaponCanonicalKeys.Count
                 + ", gameLocalization=" + (_gameLocalizationLookup == null ? "unavailable" : "bound")
                 + ", patches=" + patches);
         }
@@ -101,7 +108,29 @@ namespace SSLWeaponNameTranslator
                     WeaponVariantKeys.Add(key);
             }
 
-            WeaponCanonicalKeys = GameLocalizationPolicy.BuildCanonicalKeyMap(WeaponVariantKeys);
+            string localizationResourceName = null;
+            foreach (string name in assembly.GetManifestResourceNames())
+            {
+                if (name.EndsWith(".weapon-localization-keys.txt", StringComparison.Ordinal))
+                {
+                    localizationResourceName = name;
+                    break;
+                }
+            }
+
+            IReadOnlyDictionary<string, string> localizationKeys = null;
+            if (localizationResourceName != null)
+            {
+                using (Stream stream = assembly.GetManifestResourceStream(localizationResourceName))
+                    localizationKeys = GameLocalizationPolicy.LoadWeaponLocalizationKeys(stream);
+            }
+
+            WeaponCanonicalKeys = GameLocalizationPolicy.BuildWeaponLocalizationKeyMap(
+                WeaponVariantKeys, localizationKeys);
+            if (WeaponCanonicalKeys.Count != WeaponVariantKeys.Count)
+                Log.LogWarning("Weapon localization key catalog is incomplete: mapped="
+                    + WeaponCanonicalKeys.Count + ", weaponKeys=" + WeaponVariantKeys.Count);
+
             WeaponTextKeys = GameLocalizationPolicy.BuildWeaponTextKeys(WeaponVariantKeys);
         }
 
@@ -165,6 +194,14 @@ namespace SSLWeaponNameTranslator
                     if (source.Length > 0 && translated.Length > 0 && !DoNotTranslateText(source, string.Empty))
                         Map[source] = translated;
                 }
+            }
+
+            string runtimeWeaponPath = Path.Combine(
+                Paths.ConfigPath, "SSLWeaponNameTranslator", "weapon-variant-runtime-localization.csv");
+            if (File.Exists(runtimeWeaponPath))
+            {
+                using (FileStream stream = File.OpenRead(runtimeWeaponPath))
+                    RuntimeWeaponTranslations = GameLocalizationPolicy.LoadRuntimeWeaponTranslations(stream);
             }
 
             AddTranslationOverrides();
@@ -676,10 +713,21 @@ namespace SSLWeaponNameTranslator
         {
             if (text == null)
                 return null;
+
+            if (!_runtimeWeaponExported && IsWeaponPanelMarker(text))
+            {
+                _runtimeWeaponExported = true;
+                ExportRuntimeWeaponLocalization();
+            }
+
             if (DoNotTranslateText(text, hierarchyPath))
                 return text;
 
-            if (Map.TryGetValue(text, out string translated))
+            string translated = TranslateWeaponVariant(text);
+            if (!string.Equals(text, translated, StringComparison.Ordinal))
+                return translated;
+
+            if (Map.TryGetValue(text, out translated))
                 return translated;
 
             translated = GameLocalizationPolicy.TranslateTaskDescription(
@@ -744,15 +792,18 @@ namespace SSLWeaponNameTranslator
             if (string.IsNullOrEmpty(source))
                 return source;
 
-            string translated;
-            if (Map.TryGetValue(source, out translated))
+            string translated = TranslateWeaponVariant(source);
+            if (!string.Equals(source, translated, StringComparison.Ordinal))
                 return translated;
 
             string trimmed = source.Trim();
+            translated = TranslateWeaponVariant(trimmed);
+            if (!string.Equals(trimmed, translated, StringComparison.Ordinal))
+                return translated;
+
             if (Map.TryGetValue(trimmed, out translated))
                 return translated;
 
-            translated = TranslateWeaponVariant(trimmed);
             return string.Equals(trimmed, translated, StringComparison.Ordinal)
                 ? trimmed
                 : translated;
@@ -760,15 +811,26 @@ namespace SSLWeaponNameTranslator
 
         private static string TranslateWeaponVariant(string source)
         {
+            if (string.IsNullOrEmpty(source))
+                return source;
+
+            if (RuntimeWeaponTranslations.TryGetValue(source.Trim(), out string runtimeTranslation)
+                && !string.IsNullOrEmpty(runtimeTranslation))
+                return runtimeTranslation;
+
+            string translated = GameLocalizationPolicy.ResolveWeaponDisplayTranslation(
+                source, Map, WeaponCanonicalKeys, GameLocalizationCache, _gameLocalizationLookup);
+            if (!string.Equals(source, translated, StringComparison.Ordinal))
+                return translated;
+
             string canonical = GameLocalizationPolicy.ResolveCanonicalWeaponKey(source, WeaponCanonicalKeys);
             if (canonical == null)
                 return source;
 
-            if (Map.TryGetValue(canonical, out string translated))
-                return translated;
+            if (Map.TryGetValue(canonical, out string canonicalTranslation))
+                return canonicalTranslation;
 
-            return GameLocalizationPolicy.TranslateWeaponKey(
-                source, WeaponCanonicalKeys, GameLocalizationCache, _gameLocalizationLookup);
+            return source;
         }
 
         private static string TranslateTurnCounter(string text)
@@ -991,6 +1053,61 @@ namespace SSLWeaponNameTranslator
             }
         }
 
+        private static int ExportRuntimeWeaponLocalization()
+        {
+            string path = Path.Combine(Paths.ConfigPath, "SSLWeaponNameTranslator", "weapon-variant-runtime-localization.csv");
+            List<string> keys = new List<string>(WeaponVariantKeys);
+            keys.Sort(StringComparer.Ordinal);
+            int translated = 0;
+
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                using (StreamWriter writer = new StreamWriter(path, false, new UTF8Encoding(true)))
+                {
+                    writer.WriteLine("EnglishName,LocalizationKey,FinalDisplayName,TranslationSource,ChineseFontRuntime");
+                    foreach (string key in keys)
+                    {
+                        string finalText = TranslateWeaponVariant(key);
+                        string localizationKey = GameLocalizationPolicy.ResolveCanonicalWeaponKey(
+                            key, WeaponCanonicalKeys);
+                        bool gameLookupHit = localizationKey != null
+                            && GameLocalizationCache.ContainsKey(localizationKey);
+                        bool mapHit = !gameLookupHit && Map.ContainsKey(key);
+                        if (!string.Equals(finalText, key, StringComparison.Ordinal))
+                            translated++;
+
+                        writer.WriteLine(CsvField(key) + "," + CsvField(localizationKey ?? string.Empty) + ","
+                            + CsvField(finalText) + ","
+                            + CsvField(mapHit ? "SSLWeaponNameTranslator map" : gameLookupHit ? "Game localization lookup" : "Unresolved")
+                            + "," + CsvField(finalText == key ? "English glyphs" : "SSLChineseFontRuntime fallback"));
+                    }
+                }
+
+                _logger?.LogInfo("Exported runtime weapon localization: rows=" + keys.Count
+                    + ", translated=" + translated + ", path=" + path);
+            }
+            catch (Exception ex)
+            {
+                _logger?.LogWarning("Runtime weapon localization export failed: " + ex.Message);
+            }
+
+            return translated;
+        }
+
+        private static string CsvField(string value)
+        {
+            if (value == null)
+                return "\"\"";
+            return "\"" + value.Replace("\"", "\"\"").Replace("\r", "\\r").Replace("\n", "\\n") + "\"";
+        }
+
+        private static bool IsWeaponPanelMarker(string text)
+        {
+            return string.Equals(text.Trim(), "WEAPONS", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(text.Trim(), "武器", StringComparison.Ordinal);
+        }
+
         private static bool LooksVisibleEnglish(string text)
         {
             int letters = 0;
@@ -1050,6 +1167,11 @@ namespace SSLWeaponNameTranslator
                 _sweepCount++;
                 _nextSweepTime = Time.realtimeSinceStartup + ExistingTextSweepPolicy.SweepIntervalSeconds;
                 int translated = ScanExistingText();
+                if (!Plugin._runtimeWeaponExported && Time.realtimeSinceStartup >= 5f)
+                {
+                    Plugin.ExportRuntimeWeaponLocalization();
+                    Plugin._runtimeWeaponExported = true;
+                }
                 if (translated > 0 || _sweepCount == ExistingTextSweepPolicy.MaxSweepsPerScene)
                 {
                     Logger?.LogInfo("Existing text scene sweep " + _sweepCount + "/"
@@ -1192,5 +1314,6 @@ namespace SSLWeaponNameTranslator
                 return true;
             }
         }
+
     }
 }

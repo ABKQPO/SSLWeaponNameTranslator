@@ -1,0 +1,443 @@
+﻿ChineseName,EnglishName,VariantKey
+打雷,Bolt,0:00
+闪电,Lightning,0:01
+2012,2012,0:02
+3D炸弹,3D-Bomb,1:00
+2x3D炸弹,2x3D,1:01
+3x3D炸弹,3x3D,1:02
+酸雨,Acid Rain,2:00
+酸液冰雹,Acid Hail,2:01
+M4,M4,3:00
+M16,M16,3:01
+AK-47,AK-47,3:02
+传送枪,Portal Gun,4:00
+光圈科技手持传送门装置,ASHPD,4:01
+BFG-1000,BFG-1000,5:00
+BFG-9000,BFG-9000,5:01
+反弹器炸弹,Bumper Bombs,6:00
+反弹器阵列,Bumper Array,6:01
+反弹器突袭,Bumper Assault,6:02
+胡椒,Pepper,7:00
+椒盐,Salt and Pepper,7:01
+甜椒粉,Paprika,7:02
+辣椒粉,Cayenne,7:03
+建造者,Builder,8:00
+大型建造者,MegaBuilder,8:01
+建造,Construction,8:02
+重定位器,Relocator,9:00
+位移炸弹,Displacement Bomb,9:01
+早起鸟,Early Bird,10:00
+早起虫,Early Worm,10:01
+招募员,Recruiter,11:00
+登记员,Enroller,11:01
+征募员,Enlister,11:02
+火箭齐射,Rocket Fire,12:00
+集束火箭,Rocket Cluster,12:01
+骤雨,Flurry,12:02
+生命光环,Health Aura,13:00
+生命光环+,Health Aura+,13:01
+生命光环++,Health Aura++,13:02
+无人机,Drone,14:00
+重型无人机,Heavy Drone,14:01
+永久滚轮,Permaroller,15:00
+重型永久滚轮,Heavy Permaroller,15:01
+电击枪,Taser,16:00
+重型电击枪,Heavy Taser,16:01
+追踪导弹,Homing Missile,17:00
+追踪火箭,Homing Rockets,17:01
+小型药水,Small Potion,18:00
+中型药水,Medium Potion,18:01
+大型药水,Large Potion,18:02
+巨型药水,Huge Potion,18:03
+香肠,Sausage,19:00
+德式香肠,Bratwurst,19:01
+波兰香肠,Kielbasa,19:02
+雷达,Radar,20:00
+声呐,Sonar,20:01
+激光雷达,Lidar,20:02
+混乱器,Confuser,21:00
+超级混乱器,Super-Confuser,21:01
+巨型混乱器,Mega-Confuser,21:02
+怪球,Oddball,22:00
+怪弹,Oddbomb,22:01
+X型打击,X Attack,23:00
+O型打击,O Attack,23:01
+UZI,UZI,24:00:00
+MP5,MP5,24:01:00
+P90,P90,24:02:00
+五芒星,Pentagram,25:00:00
+五芒重击,Pentaslam,25:01:00
+骚扰者,Botherer,26:00:00
+折磨者,Tormentor,26:01:00
+惩罚者,Punisher,26:02:00
+乒乓重击,PongSlam,27:00:00
+火焰重击,PyroSlam,27:01:00
+狂怒,Fury,28:00:00
+暴怒,Rage,28:01:00
+审查条,CensorBar,29:00:00
+限制条,RestrictedBar,29:01:00
+涂黑条,RedactedBar,29:02:00
+亲吻,Kiss,30:00:00
+法式热吻,French Kiss,30:01:00
+热吻,Smooch,30:02:00
+农药喷洒机,CropDuster,31:00:00
+有害喷洒机,NoxiousDuster,31:01:00
+剧毒喷洒机,ToxicDuster,31:02:00
+漫游者,Wanderer,32:00:00
+双重漫游者,Double Wanderer,32:01:00
+三重漫游者,Triple Wanderer,32:02:00
+内爆弹,Imploder,33:00:00
+终极内爆弹,Ultimate Imploder,33:01:00
+高音喇叭,Tweeter,34:00:00
+中音喇叭,Squawker,34:01:00
+低音炮,Woofer,34:02:00
+一次反弹,One-Bounce,35:00:00
+三次反弹,Three-Bounce,35:01:00
+五次反弹,Five-Bounce,35:02:00
+七次反弹,Seven-Bounce,35:03:00
+弹跳追踪,Bounder,36:00:00
+双重弹跳追踪,Double Bounder,36:01:00
+三重弹跳追踪,Triple Bounder,36:02:00
+棕榈,Palm,37:00:00
+双重棕榈,Double Palm,37:01:00
+三重棕榈,Triple Palm,37:02:00
+爆裂弹跳,Bounsplode,38:00:00
+双重爆裂弹跳,Double-Bounsplode,38:01:00
+三重爆裂弹跳,Triple-Bounsplode,38:02:00
+跳跃,Jumper,39:00:00
+三重跳跃,Triple-Jumper,39:01:00
+三连射击,Three-Ball,40:00:00
+五连射击,Five-Ball,40:01:00
+十一连射击,Eleven-Ball,40:02:00
+二十五连射击,TwentyFive-Ball,40:03:00
+仙人掌,Cactus,41:00:00
+仙人掌打击,Cactus Strike,41:01:00
+护卫,Minions,42:00:00
+众多护卫,Many-Minions,42:01:00
+四边形,Square,43:00:00
+六边形,Hexagon,43:01:00
+八边形,Octagon,43:02:00
+四重重力,Gravies,44:00:00
+六重重力,Gravits,44:01:00
+雨,Rain,45:00:00
+冰雹,Hail,45:01:00
+分割,Partition,46:00:00
+分离,Division,46:01:00
+切线射击,Tangent Fire,47:00:00
+切线攻击,Tangent Attack,47:01:00
+切线突击,Tangent Assault,47:02:00
+小刀,Shank,48:00:00
+匕首,Dagger,48:01:00
+剑,Sword,48:02:00
+极速射击,RapidFire,49:00:00
+霰弹枪,Shotgun,49:01:00
+爆发射击,Burst-Fire,49:02:00
+加特林机枪,Gatling Gun,49:03:00
+天坑,Sinkhole,50:00:00
+区域打击,Area Strike,50:01:00
+区域攻击,Area Attack,50:02:00
+大块,Chunklet,51:00:00
+厚块,Chunker,51:01:00
+攻城槌,Battering Ram,52:00:00
+双攻城槌,Double Ram,52:01:00
+攻城队,Ram-Squad,52:02:00
+双攻城队,Double Ram-Squad,52:03:00
+反弹球打击,Bounstrike,53:00:00
+反弹球浪潮,Bounstream,53:01:00
+反弹球风暴,Bounstorm,53:02:00
+投掷鸡腿,Chicken-Fling,54:00:00
+猛扔鸡腿,Chicken-Hurl,54:01:00
+发射鸡腿,Chicken-Launch,54:02:00
+太阳花,Sunflower,55:00:00
+向日葵,Helianthus,55:01:00
+南瓜灯,Jack-o-Lantern,56:00:00
+呕吐南瓜灯,Jack-o-Vomit,56:01:00
+火山,Volcano,57:00:00
+喷发,Eruption,57:01:00
+彩罐,Pinata,58:00:00
+嘉年华,Fiesta,58:01:00
+三叶草,Clover,59:00:00
+四叶草,Four Leaf Clover,59:01:00
+拉链,Zipper,60:00:00
+双重拉链,Double Zipper,60:01:00
+四重拉链,Zipper Quad,60:02:00
+冲击波,Shockwave,61:00:00
+声波脉冲,Sonic Pulse,61:01:00
+幽灵炸弹,Ghost Bomb,62:00:00
+多重幽灵炸弹,Ghostlets,62:01:00
+回旋镖,Boomerang,63:00:00
+大回旋镖,BigBoomerang,63:01:00
+小丘,Bulger,64:00:00
+大型凸起,Big Bulger,64:01:00
+地震,Earthquake,65:00:00
+大型地震,Mega-Quake,65:01:00
+隧道,Tunneler,66:00:00
+鱼雷,Torpedoes,66:01:00
+隧道打击,Tunnel Strike,66:02:00
+大型隧道,MegaTunneler,66:03:00
+艳阳,Sunburst,67:00:00
+太阳耀斑,Solar Flare,67:01:00
+电圈,Ringer,68:00:00
+重型环,Heavy Ringer,68:01:00
+奥运五环,Olympic Ringer,68:02:00
+双向飞碟,Skeet,69:00:00
+奥运飞碟,Olympic Skeet,69:01:00
+定位,Pinpoint,70:00:00
+飞针,Needles,70:01:00
+如坐针毡,Pins and Needles,70:02:00
+黑洞,Black Hole,71:00:00
+宇宙裂隙,Cosmic Rift,71:01:00
+小行星,Asteroids,72:00:00
+彗星,Comets,72:01:00
+小行星风暴,Asteroid Storm,72:02:00
+射击,Shot,73:00:00
+大型射击,Big Shot,73:01:00
+重型射击,Heavy Shot,73:02:00
+巨型射击,Massive Shot,73:03:00
+彩虹,Rainbow,74:00:00
+巨型彩虹,MegaRainbow,74:01:00
+核弹,Nuke,75:00:00
+巨型核弹,MegaNuke,75:01:00
+迷你延迟,Mini-Pinger,76:00:00
+延迟,Pinger,76:01:00
+延迟洪流,Ping Flood,76:02:00
+挖掘机,Digger,77:00:00
+大型挖掘机,Mega-Digger,77:01:00
+开凿,Excavation,77:02:00
+发芽,Sprouter,78:00:00
+开花,Blossom,78:01:00
+赌注,Jackpot,79:00:00
+大型赌注,Mega-Jackpot,79:01:00
+究极赌注,Ultra-Jackpot,79:02:00
+彩票,Lottery,79:03:00
+手里剑,Throwing Star,80:00:00
+多重手里剑,Multi-Star,80:01:00
+忍者镖,Ninja,80:02:00
+回滚滚筒,Back-Roller,81:00:00
+重型回滚滚筒,Heavy Back-Roller,81:01:00
+成长型回滚滚筒,Back-Groller,81:02:00
+前滚球,Roller,82:00:00
+重型滚筒,Heavy Roller,82:01:00
+成长型滚筒,Groller,82:02:00
+旅行者,Travelers,83:00:00
+拾荒者,Scavengers,83:01:00
+杂音,Jammer,84:00:00
+摇摆乐,Jiver,84:01:00
+摇滚乐,Rocker,84:02:00
+硬币堆,Fat Stacks,85:00:00
+纸币,Dolla Bills,85:01:00
+撒钱,Make-It-Rain,85:02:00
+狙击枪,Sniper,86:00:00
+掘进狙击枪,Sub-Sniper,86:01:00
+智能狙击枪,SmartSnipe,86:02:00
+隐藏的刀片,Hidden Blade,87:00:00
+秘密的刀片,Secret Blade,87:01:00
+暗藏的刀片,Concealed Blade,87:02:00
+暴走,Rampage,88:00:00
+暴动,Riot,1900/1/3 16:01
+生气的小鸟,Mad Birds,89:00:00
+愤怒的小鸟,Furious Birds,89:01:00
+暴怒的小鸟,Livid Birds,89:02:00
+手雷,Grenade,90:00:00
+三联集束手雷,Tri-Nade,90:01:00
+多联集束手雷,Multi-Nade,90:02:00
+榴弹风暴,Grenade Storm,90:03:00
+死亡下落,Dead Weight,91:00:00
+死亡上升,Dead Riser,91:01:00
+阴影,Shadow,92:00:00
+黑暗阴影,Darkshadow,92:01:00
+死亡阴影,Deathshadow,92:02:00
+水气球,Water Balloon,93:00:00
+三重水气球,Water Trio,93:01:00
+水气球大战,Water Fight,93:02:00
+流沙,Quicksand,94:00:00
+沙漠,Desert,94:01:00
+格洛克,Glock,95:00:00
+M9手枪,M9,95:01:00
+沙漠之鹰,Desert Eagle,95:02:00
+喷泉,Fountain,96:00:00
+自来水厂,Waterworks,96:01:00
+洒水器,Sprinkler,96:02:00
+星火,StarFire,97:00:00
+流星,Shooting Star,97:01:00
+迪斯科球,Disco Ball,98:00:00
+流行之球,Groovy Ball,98:01:00
+水流,Stream,99:00:00
+小溪,Creek,99:01:00
+河流,River,99:02:00
+海啸,Tsunami,99:03:00
+海鸥宝宝,Baby Seagull,100:00:00
+海鸥,Seagull,100:01:00
+海鸥妈妈,Mama Seagull,100:02:00
+地平线,Horizon,101:00:00
+清扫者,Sweeper,101:01:00
+渗透,Penetrator,102:00:00
+渗透 v2,Penetrator v2,102:01:00
+双滚筒,Dual-Roller,103:00:00
+滚筒分散打击,Spreader,103:01:00
+平地,Flattener,104:00:00
+高墙,Wall,104:01:00
+堡垒,Fortress,104:02:00
+漏斗,Funnel,104:03:00
+空袭,Air Strike,105:00:00
+直升机空袭,Helicopter Strike,105:01:00
+AC-130空袭,AC-130,105:02:00
+火炮,Artillery,105:03:00
+箭,Arrow,106:00:00
+弓和箭,Bow & Arrow,106:01:00
+火焰箭,Flaming Arrow,106:02:00
+凝固汽油弹,Napalm,107:00:00
+重型凝固汽油弹,Heavy Napalm,107:01:00
+火焰风暴,FireStorm,107:02:00
+石头,Stone,108:00:00
+巨石,Boulder,108:01:00
+火球,Fireball,108:02:00
+燧发枪,Flintlock,109:00:00
+火铳,Blunderbuss,109:01:00
+点对点打击,Spotter,110:00:00
+点对点打击 XL,Spotter XL,110:01:00
+点对点打击 XXL,Spotter XXL,110:02:00
+火焰,Flame,111:00:00
+烈焰,Blaze,111:01:00
+炼狱,Inferno,111:02:00
+烟花,Fireworks,112:00:00
+豪华烟花,Grand Finale,112:01:00
+烟火表演,Pyrotechnics,112:02:00
+信标,Beacon,113:00:00
+烽火,Beaconator,113:01:00
+地毯式轰炸,Carpet Bomb,114:00:00
+地毯式攻击,Carpet Fire,114:01:00
+燃烧弹轰炸,Incendiary Bombs,114:02:00
+谷粒,Kernels,115:00:00
+爆米花,Popcorn,115:01:00
+燃烧爆米花,Burnt Popcorn,115:02:00
+蝌蚪,Tadpoles,116:00:00
+青蛙,Frogs,116:01:00
+牛蛙,Bullfrog,116:02:00
+列车,Train,117:00:00
+特快列车,Express,117:01:00
+闪光,Flasher,118:00:00
+频闪光,Strobie,118:01:00
+狂欢,Rave,118:02:00
+疯狂破裂,BreakerMadness,119:00:00
+狂热破裂,BreakerMania,119:01:00
+猫,Cat,120:00:00
+小猫,Kittens,120:01:00
+超级猫,SuperCat,120:02:00
+猫和狗,Cats and Dogs,120:03:00
+月球,Moons,121:00:00
+环轨行星,Orbitals,121:01:00
+愚蠢球,Sillyballs,122:00:00
+古怪球,Wackyballs,122:01:00
+疯狂球,Crazyballs,122:02:00
+古怪群集,Wacky Cluster,123:00:00
+怪癖群集,Kooky Cluster,123:01:00
+疯狂群集,Crazy Cluster,123:02:00
+蛇,Snake,124:00:00
+蟒蛇,Python,124:01:00
+眼镜蛇,Cobra,124:02:00
+破片手雷,Shrapnel,125:00:00
+破片高爆雷,Shredders,125:01:00
+磁铁,Magnets,126:00:00
+磁力雨,Attractoids,126:01:00
+神之光,God Rays,127:00:00
+神,Deity,127:01:00
+像素,Pixel,128:00:00
+巨型像素,Mega-Pixel,128:01:00
+超级像素,Super-Pixel,128:02:00
+终极像素,Ultra-Pixel,128:03:00
+激光束,Laser Beam,129:00:00
+大波束,Great Beam,129:01:00
+超级波束,Ultra Beam,129:02:00
+究极波束,Master Beam,129:03:00
+怪人,Spaz,130:00:00
+白痴,Spazzer,130:01:00
+笨蛋,Spaztastic,130:02:00
+粘弹,Sticky Bomb,131:00:00
+三重粘弹,Sticky Trio,131:01:00
+布雷器,Mine Layer,131:02:00
+粘弹雨,Sticky Rain,131:03:00
+迷你炮塔,Mini-Turret,132:00:00
+自动炮塔群,TurretMob,132:01:00
+神风特攻队,Kamikaze,133:00:00
+自杀式轰炸机,Suicide Bomber,133:01:00
+花朵,Flower,134:00:00
+花束,Bouquet,134:01:00
+计数器 3000,Counter 3000,135:00:00
+计数器 4000,Counter 4000,135:01:00
+计数器 5000,Counter 5000,135:02:00
+计数器 6000,Counter 6000,135:03:00
+同步,Synclets,136:00:00
+超级同步,Super-Synclets,136:01:00
+弹力球,Bouncy Ball,137:00:00
+超级球,Super Ball,137:01:00
+长钉,Spiker,138:00:00
+超级长钉,Super Spiker,138:01:00
+分裂,Splitter,139:00:00
+双重分裂,Double-Splitter,139:01:00
+超级分裂,Super-Splitter,139:02:00
+连锁分裂,SplitterChain,139:03:00
+破裂,Breaker,140:00:00
+双重破裂,Double-Breaker,140:01:00
+超级破裂,Super-Breaker,140:02:00
+连锁破裂,BreakerChain,140:03:00
+静电,Static,141:00:00
+静电链,Static Link,141:01:00
+连锁静电,Static Chain,141:02:00
+疑惑射击,Puzzler,142:00:00
+误导射击,Deceiver,142:01:00
+迷惑射击,Baffler,142:02:00
+喷气式战斗机,Fighter Jet,143:00:00
+重型喷气机,Heavy Jet,143:01:00
+悬浮球,Hover-Ball,144:00:00
+重型悬浮球,Heavy Hover-Ball,144:01:00
+钻孔,Driller,145:00:00
+重摔,Slammer,145:01:00
+锯片,Saw Blade,146:00:00
+粗齿锯,Rip Saw,146:01:00
+金刚石锯,Diamond Blade,146:02:00
+孔雀鱼,Guppies,147:00:00
+鲦鱼,Minnows,147:01:00
+金鱼,Goldfish,147:02:00
+针,Needler,148:00:00
+针雨,Dual Needler,148:01:00
+发光,Twinkler,149:00:00
+闪烁,Sparkler,149:01:00
+闪耀,Crackler,149:02:00
+阴阳,Yin Yang,150:00:00
+阴阳庸,Yin Yang Yong,150:01:00
+直升机,Chopper,151:00:00
+阿帕奇,Apache,151:01:00
+雪球,Snowball,152:00:00
+雪崩,Snowstorm,152:01:00
+卫星,Satellite,153:00:00
+飞碟,UFO,153:01:00
+迷你V,Mini-V,154:00:00
+飞行V,Flying-V,154:01:00
+机群,Fleet,155:00:00
+重型机群,Heavy Fleet,155:01:00
+超级机群,Super Fleet,155:02:00
+飞行中队,Squadron,155:03:00
+邪恶女巫,Wicked Witch,156:00:00
+巫婆扫帚,Witches Broom,156:01:00
+食尸鬼,Ghouls,156:02:00
+香蕉,Banana,157:00:00
+香蕉船,Banana Split,157:01:00
+香蕉串,Banana Bunch,157:02:00
+骷髅,SkullShot,158:00:00
+骨架,Skeleton,158:01:00
+负载,Payload,159:00:00
+魔力雨,Magic Shower,159:01:00
+召唤师,Summoner,160:00:00
+魔术师,Mage,160:01:00
+蜂巢,Bee Hive,161:00:00
+杀人蜂,Killer Bees,161:01:00
+黄蜂,Wasps,161:02:00
+蜘蛛,Spider,162:00:00
+狼蛛,Tarantula,162:01:00
+长腿爸爸,Daddy Longlegs,162:02:00
+黑寡妇,Black Widow,162:03:00
+鼹鼠丘,Molehill,163:00:00
+鼹鼠丘,Moles,163:01:00
+龟壳,ShockShell,164:00:00
+龟壳三重奏,ShockShell Trio,164:01:00

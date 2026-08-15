@@ -1,0 +1,443 @@
+﻿# ShotData display name to localization key. Format: EnglishName<TAB>LocalizationKey
+Bolt	W_Storm
+Lightning	W_Storm
+2012	W_Storm
+3D-Bomb	W_3DBomb
+2x3D	W_3DBomb
+3x3D	W_3DBomb
+Acid Rain	W_AcidRain
+Acid Hail	W_AcidRain
+M4	W_Rifle
+M16	W_Rifle
+AK-47	W_Rifle
+Portal Gun	W_Portal
+ASHPD	W_Portal
+BFG-1000	W_BFG
+BFG-9000	W_BFG
+Bumper Bombs	W_BumperBombs
+Bumper Array	W_BumperBombs
+Bumper Assault	W_BumperBombs
+Pepper	W_Pepper
+Salt and Pepper	W_Pepper
+Paprika	W_Pepper
+Cayenne	W_Pepper
+Builder	W_Builder
+MegaBuilder	W_Builder
+Construction	W_Construction
+Relocator	W_Teleporter
+Displacement Bomb	W_Teleporter
+Early Bird	W_EarlyBird
+Early Worm	W_EarlyBird
+Recruiter	W_Recruiter
+Enroller	W_Recruiter
+Enlister	W_Recruiter
+Rocket Fire	W_RocketFire
+Rocket Cluster	W_RocketFire
+Flurry	W_RocketFire
+Health Aura	W_HealthAura
+Health Aura+	W_HealthAura
+Health Aura++	W_HealthAura
+Drone	W_Drone
+Heavy Drone	W_Drone
+Permaroller	W_Permaroller
+Heavy Permaroller	W_Permaroller
+Taser	W_Taser
+Heavy Taser	W_Taser
+Homing Missile	W_HomingMissile
+Homing Rockets	W_HomingMissile
+Small Potion	W_HealthPotion
+Medium Potion	W_HealthPotion
+Large Potion	W_HealthPotion
+Huge Potion	W_HealthPotion
+Sausage	W_Sausage
+Bratwurst	W_Sausage
+Kielbasa	W_Sausage
+Radar	W_Radar
+Sonar	W_Radar
+Lidar	W_Radar
+Confuser	W_Confuser
+Super-Confuser	W_Confuser
+Mega-Confuser	W_Confuser
+Oddball	W_Oddball
+Oddbomb	W_Oddball
+X Attack	W_XAttack
+O Attack	W_XAttack
+UZI	W_SMG
+MP5	W_SMG
+P90	W_SMG
+Pentagram	W_Pentagram
+Pentaslam	W_Pentagram
+Botherer	W_Botherer
+Tormentor	W_Botherer
+Punisher	W_Botherer
+PongSlam	W_PyroSlam
+PyroSlam	W_PyroSlam
+Fury	W_Fury
+Rage	W_Fury
+CensorBar	W_CensorBar
+RestrictedBar	W_CensorBar
+RedactedBar	W_CensorBar
+Kiss	W_Kiss
+French Kiss	W_Kiss
+Smooch	W_Kiss
+CropDuster	W_CropDuster
+NoxiousDuster	W_CropDuster
+ToxicDuster	W_CropDuster
+Wanderer	W_Wanderer
+Double Wanderer	W_Wanderer
+Triple Wanderer	W_Wanderer
+Imploder	W_Imploder
+Ultimate Imploder	W_Imploder
+Tweeter	W_Tweeter
+Squawker	W_Tweeter
+Woofer	W_Tweeter
+One-Bounce	W_Bounce
+Three-Bounce	W_Bounce
+Five-Bounce	W_Bounce
+Seven-Bounce	W_Bounce
+Bounder	W_Bounder
+Double Bounder	W_Bounder
+Triple Bounder	W_Bounder
+Palm	W_Palm
+Double Palm	W_Palm
+Triple Palm	W_Palm
+Bounsplode	W_Bounsplode
+Double-Bounsplode	W_Bounsplode
+Triple-Bounsplode	W_Bounsplode
+Jumper	W_Jumper
+Triple-Jumper	W_Jumper
+Three-Ball	W_MultiBall
+Five-Ball	W_MultiBall
+Eleven-Ball	W_MultiBall
+TwentyFive-Ball	W_MultiBall
+Cactus	W_Cactus
+Cactus Strike	W_CactusStrike
+Minions	W_Minions
+Many-Minions	W_Minions
+Square	W_Hexagon
+Hexagon	W_Hexagon
+Octagon	W_Hexagon
+Gravies	W_Gravits
+Gravits	W_Gravits
+Rain	W_Rain
+Hail	W_Rain
+Partition	W_Partition
+Division	W_Partition
+Tangent Fire	W_TangentFire
+Tangent Attack	W_TangentFire
+Tangent Assault	W_TangentFire
+Shank	W_Shank
+Dagger	W_Shank
+Sword	W_Shank
+RapidFire	W_RapidFire
+Shotgun	W_RapidFire
+Burst-Fire	W_RapidFire
+Gatling Gun	W_RapidFire
+Sinkhole	W_Sinkhole
+Area Strike	W_AreaStrike
+Area Attack	W_AreaStrike
+Chunklet	W_Chunker
+Chunker	W_Chunker
+Battering Ram	W_BatteringRam
+Double Ram	W_BatteringRam
+Ram-Squad	W_BatteringRam
+Double Ram-Squad	W_BatteringRam
+Bounstrike	W_Bounstrike
+Bounstream	W_Bounstrike
+Bounstorm	W_Bounstrike
+Chicken-Fling	W_ChickenFling
+Chicken-Hurl	W_ChickenFling
+Chicken-Launch	W_ChickenFling
+Sunflower	W_Sunflower
+Helianthus	W_Sunflower
+Jack-o-Lantern	W_JackOLantern
+Jack-o-Vomit	W_JackOLantern
+Volcano	W_Volcano
+Eruption	W_Volcano
+Pinata	W_Pinata
+Fiesta	W_Pinata
+Clover	W_Clover
+Four Leaf Clover	W_Clover
+Zipper	W_Zipper
+Double Zipper	W_Zipper
+Zipper Quad	W_Zipper
+Shockwave	W_Shockwave
+Sonic Pulse	W_Shockwave
+Ghost Bomb	W_GhostBomb
+Ghostlets	W_GhostBomb
+Boomerang	W_Boomerang
+BigBoomerang	W_Boomerang
+Bulger	W_Bulger
+Big Bulger	W_Bulger
+Earthquake	W_Earthquake
+Mega-Quake	W_Earthquake
+Tunneler	W_Tunneler
+Torpedoes	W_Torpedoes
+Tunnel Strike	W_TunnelStrike
+MegaTunneler	W_Tunneler
+Sunburst	W_Sunburst
+Solar Flare	W_Sunburst
+Ringer	W_Ringer
+Heavy Ringer	W_Ringer
+Olympic Ringer	W_Ringer
+Skeet	W_Skeet
+Olympic Skeet	W_Skeet
+Pinpoint	W_Pinpoint
+Needles	W_Pinpoint
+Pins and Needles	W_Pinpoint
+Black Hole	W_BlackHole
+Cosmic Rift	W_BlackHole
+Asteroids	W_Asteroids
+Comets	W_Asteroids
+Asteroid Storm	W_AsteroidStorm
+Shot	W_Shot
+Big Shot	W_Shot
+Heavy Shot	W_Shot
+Massive Shot	W_Shot
+Rainbow	W_Rainbow
+MegaRainbow	W_Rainbow
+Nuke	W_Nuke
+MegaNuke	W_Nuke
+Mini-Pinger	W_Pinger
+Pinger	W_Pinger
+Ping Flood	W_Pinger
+Digger	W_Digger
+Mega-Digger	W_Digger
+Excavation	W_Excavation
+Sprouter	W_Sprouter
+Blossom	W_Sprouter
+Jackpot	W_Jackpot
+Mega-Jackpot	W_Jackpot
+Ultra-Jackpot	W_Jackpot
+Lottery	W_Jackpot
+Throwing Star	W_ThrowingStar
+Multi-Star	W_ThrowingStar
+Ninja	W_ThrowingStar
+Back-Roller	W_BackRoller
+Heavy Back-Roller	W_BackRoller
+Back-Groller	W_BackGroller
+Roller	W_Roller
+Heavy Roller	W_Roller
+Groller	W_Groller
+Travelers	W_Travelers
+Scavengers	W_Travelers
+Jammer	W_Jammer
+Jiver	W_Jammer
+Rocker	W_Jammer
+Fat Stacks	W_RainMaker
+Dolla Bills	W_RainMaker
+Make-It-Rain	W_RainMaker
+Sniper	W_Sniper
+Sub-Sniper	W_SubSniper
+SmartSnipe	W_SmartSnipe
+Hidden Blade	W_HiddenBlade
+Secret Blade	W_HiddenBlade
+Concealed Blade	W_HiddenBlade
+Rampage	W_Rampage
+Riot	W_Rampage
+Mad Birds	W_MadBirds
+Furious Birds	W_MadBirds
+Livid Birds	W_MadBirds
+Grenade	W_Grenade
+Tri-Nade	W_Grenade
+Multi-Nade	W_Grenade
+Grenade Storm	W_GrenadeStorm
+Dead Weight	W_DeadWeight
+Dead Riser	W_DeadRiser
+Shadow	W_Shadow
+Darkshadow	W_Shadow
+Deathshadow	W_Shadow
+Water Balloon	W_WaterBalloons
+Water Trio	W_WaterBalloons
+Water Fight	W_WaterBalloons
+Quicksand	W_Quicksand
+Desert	W_Quicksand
+Glock	W_Pistol
+M9	W_Pistol
+Desert Eagle	W_Pistol
+Fountain	W_Fountain
+Waterworks	W_Fountain
+Sprinkler	W_Sprinkler
+StarFire	W_StarFire
+Shooting Star	W_ShootingStar
+Disco Ball	W_DiscoBall
+Groovy Ball	W_DiscoBall
+Stream	W_Stream
+Creek	W_Stream
+River	W_Stream
+Tsunami	W_Tsunami
+Baby Seagull	W_Seagull
+Seagull	W_Seagull
+Mama Seagull	W_Seagull
+Horizon	W_Horizon
+Sweeper	W_Sweeper
+Penetrator	W_Penetrator
+Penetrator v2	W_Penetrator
+Dual-Roller	W_DualRoller
+Spreader	W_Spreader
+Flattener	W_Terraformer
+Wall	W_Terraformer
+Fortress	W_Terraformer
+Funnel	W_Terraformer
+Air Strike	W_AirStrike
+Helicopter Strike	W_AirStrike
+AC-130	W_AirStrike
+Artillery	W_AirStrike
+Arrow	W_Arrow
+Bow & Arrow	W_Arrow
+Flaming Arrow	W_Arrow
+Napalm	W_Napalm
+Heavy Napalm	W_Napalm
+FireStorm	W_FireStorm
+Stone	W_Stone
+Boulder	W_Stone
+Fireball	W_Stone
+Flintlock	W_Blunderbuss
+Blunderbuss	W_Blunderbuss
+Spotter	W_Spotter
+Spotter XL	W_Spotter
+Spotter XXL	W_Spotter
+Flame	W_Flame
+Blaze	W_Flame
+Inferno	W_Flame
+Fireworks	W_Fireworks
+Grand Finale	W_Fireworks
+Pyrotechnics	W_Fireworks
+Beacon	W_Beacon
+Beaconator	W_Beacon
+Carpet Bomb	W_CarpetBomb
+Carpet Fire	W_CarpetBomb
+Incendiary Bombs	W_CarpetBomb
+Kernels	W_Popcorn
+Popcorn	W_Popcorn
+Burnt Popcorn	W_Popcorn
+Tadpoles	W_Frogs
+Frogs	W_Frogs
+Bullfrog	W_Frogs
+Train	W_Train
+Express	W_Train
+Flasher	W_Strobie
+Strobie	W_Strobie
+Rave	W_Strobie
+BreakerMadness	W_BreakerMadness
+BreakerMania	W_BreakerMadness
+Cat	W_Cat
+Kittens	W_Kittens
+SuperCat	W_Cat
+Cats and Dogs	W_CatsAndDogs
+Moons	W_Moons
+Orbitals	W_Moons
+Sillyballs	W_Crazyballs
+Wackyballs	W_Crazyballs
+Crazyballs	W_Crazyballs
+Wacky Cluster	W_CrazyCluster
+Kooky Cluster	W_CrazyCluster
+Crazy Cluster	W_CrazyCluster
+Snake	W_Snake
+Python	W_Snake
+Cobra	W_Snake
+Shrapnel	W_Shrapnel
+Shredders	W_Shrapnel
+Magnets	W_Magnets
+Attractoids	W_Attractoids
+God Rays	W_GodRays
+Deity	W_GodRays
+Pixel	W_Pixel
+Mega-Pixel	W_Pixel
+Super-Pixel	W_Pixel
+Ultra-Pixel	W_Pixel
+Laser Beam	W_LaserBeam
+Great Beam	W_LaserBeam
+Ultra Beam	W_LaserBeam
+Master Beam	W_LaserBeam
+Spaz	W_Spaz
+Spazzer	W_Spaz
+Spaztastic	W_Spaz
+Sticky Bomb	W_StickyBomb
+Sticky Trio	W_StickyBomb
+Mine Layer	W_MineLayer
+Sticky Rain	W_StickyRain
+Mini-Turret	W_Turret
+TurretMob	W_Turret
+Kamikaze	W_Kamikaze
+Suicide Bomber	W_Kamikaze
+Flower	W_Flower
+Bouquet	W_Flower
+Counter 3000	W_Counter
+Counter 4000	W_Counter
+Counter 5000	W_Counter
+Counter 6000	W_Counter
+Synclets	W_Synclets
+Super-Synclets	W_Synclets
+Bouncy Ball	W_SuperBall
+Super Ball	W_SuperBall
+Spiker	W_Spiker
+Super Spiker	W_Spiker
+Splitter	W_Splitter
+Double-Splitter	W_Splitter
+Super-Splitter	W_Splitter
+SplitterChain	W_SplitterChain
+Breaker	W_Breaker
+Double-Breaker	W_Breaker
+Super-Breaker	W_Breaker
+BreakerChain	W_BreakerChain
+Static	W_Static
+Static Link	W_Static
+Static Chain	W_Static
+Puzzler	W_Deceiver
+Deceiver	W_Deceiver
+Baffler	W_Deceiver
+Fighter Jet	W_FighterJet
+Heavy Jet	W_FighterJet
+Hover-Ball	W_HoverBall
+Heavy Hover-Ball	W_HoverBall
+Driller	W_Driller
+Slammer	W_Slammer
+Saw Blade	W_SawBlade
+Rip Saw	W_SawBlade
+Diamond Blade	W_SawBlade
+Guppies	W_Goldfish
+Minnows	W_Goldfish
+Goldfish	W_Goldfish
+Needler	W_Needler
+Dual Needler	W_Needler
+Twinkler	W_Twinkler
+Sparkler	W_Twinkler
+Crackler	W_Twinkler
+Yin Yang	W_YinYang
+Yin Yang Yong	W_YinYang
+Chopper	W_Chopper
+Apache	W_Chopper
+Snowball	W_Snowball
+Snowstorm	W_Snowstorm
+Satellite	W_Satellite
+UFO	W_Satellite
+Mini-V	W_FlyingV
+Flying-V	W_FlyingV
+Fleet	W_Fleet
+Heavy Fleet	W_Fleet
+Super Fleet	W_Fleet
+Squadron	W_Fleet
+Wicked Witch	W_Witch
+Witches Broom	W_Witch
+Ghouls	W_Witch
+Banana	W_Banana
+Banana Split	W_Banana
+Banana Bunch	W_Banana
+SkullShot	W_Skeleton
+Skeleton	W_Skeleton
+Payload	W_MagicShower
+Magic Shower	W_MagicShower
+Summoner	W_Summoner
+Mage	W_Summoner
+Bee Hive	W_BeeHive
+Killer Bees	W_BeeHive
+Wasps	W_BeeHive
+Spider	W_Spider
+Tarantula	W_Spider
+Daddy Longlegs	W_Spider
+Black Widow	W_Spider
+Molehill	W_Moles
+Moles	W_Moles
+ShockShell	W_ShockShell
+ShockShell Trio	W_ShockShell

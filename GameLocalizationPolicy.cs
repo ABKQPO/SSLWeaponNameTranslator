@@ -64,6 +64,131 @@ namespace SSLWeaponNameTranslator
             return keys;
         }
 
+        public static IReadOnlyDictionary<string, string> LoadWeaponLocalizationKeys(string path)
+        {
+            using (FileStream stream = File.OpenRead(path))
+                return LoadWeaponLocalizationKeys(stream);
+        }
+
+        public static IReadOnlyDictionary<string, string> LoadWeaponLocalizationKeys(Stream stream)
+        {
+            Dictionary<string, string> mappings =
+                new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            using (StreamReader reader = new StreamReader(stream))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    line = line.Trim();
+                    if (line.Length == 0 || line.StartsWith("#", StringComparison.Ordinal))
+                        continue;
+
+                    string[] fields = line.Split('\t');
+                    if (fields.Length < 2)
+                        continue;
+
+                    string displayName = fields[0].Trim();
+                    string localizationKey = fields[1].Trim();
+                    if (displayName.Length == 0 || localizationKey.Length == 0)
+                        continue;
+                    if (!mappings.ContainsKey(displayName))
+                        mappings.Add(displayName, localizationKey);
+                }
+            }
+            return mappings;
+        }
+
+        public static IReadOnlyDictionary<string, string> LoadRuntimeWeaponTranslations(Stream stream)
+        {
+            Dictionary<string, string> translations =
+                new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (stream == null)
+                return translations;
+
+            using (StreamReader reader = new StreamReader(stream, Encoding.UTF8, true, 1024, true))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    string[] fields = ParseCsvRecord(line);
+                    if (fields.Length < 2)
+                        continue;
+
+                    string chineseName = fields[0].Trim();
+                    string englishName = fields[1].Trim();
+                    if (string.Equals(chineseName, "ChineseName", StringComparison.OrdinalIgnoreCase)
+                        && string.Equals(englishName, "EnglishName", StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    if (chineseName.Length == 0 || englishName.Length == 0)
+                        continue;
+
+                    translations[englishName] = chineseName;
+                }
+            }
+            return translations;
+        }
+
+        private static string[] ParseCsvRecord(string line)
+        {
+            List<string> fields = new List<string>();
+            StringBuilder field = new StringBuilder();
+            bool quoted = false;
+            for (int index = 0; index < line.Length; index++)
+            {
+                char character = line[index];
+                if (quoted)
+                {
+                    if (character == '"')
+                    {
+                        if (index + 1 < line.Length && line[index + 1] == '"')
+                            field.Append(line[++index]);
+                        else
+                            quoted = false;
+                    }
+                    else
+                    {
+                        field.Append(character);
+                    }
+                    continue;
+                }
+
+                if (character == '"')
+                    quoted = true;
+                else if (character == ',')
+                {
+                    fields.Add(field.ToString());
+                    field.Length = 0;
+                }
+                else
+                    field.Append(character);
+            }
+
+            fields.Add(field.ToString());
+            return fields.ToArray();
+        }
+
+        public static IReadOnlyDictionary<string, string> BuildWeaponLocalizationKeyMap(
+            IEnumerable<string> weaponKeys,
+            IReadOnlyDictionary<string, string> localizationKeys)
+        {
+            Dictionary<string, string> result =
+                new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (weaponKeys == null)
+                return result;
+
+            foreach (string weaponKey in weaponKeys)
+            {
+                if (string.IsNullOrEmpty(weaponKey))
+                    continue;
+
+                if (localizationKeys != null
+                    && localizationKeys.TryGetValue(weaponKey, out string localizationKey)
+                    && !string.IsNullOrEmpty(localizationKey))
+                    result[weaponKey] = localizationKey;
+            }
+            return result;
+        }
+
         public static bool ShouldCacheResult(string source, string translated)
         {
             return !string.IsNullOrEmpty(translated)
@@ -172,7 +297,17 @@ namespace SSLWeaponNameTranslator
                 return "使用" + TranslateToken(match.Groups["weapon"].Value, weaponTranslator) + "击杀 "
                     + match.Groups["count"].Value + " 名玩家";
 
+            match = TaskUseWeaponToKill.Match(text);
+            if (match.Success)
+                return "使用" + TranslateToken(match.Groups["weapon"].Value, weaponTranslator) + "击杀 "
+                    + match.Groups["count"].Value + " 名玩家";
+
             match = TaskDoDamageWithWeapon.Match(text);
+            if (match.Success)
+                return "使用" + TranslateToken(match.Groups["weapon"].Value, weaponTranslator) + "造成 "
+                    + match.Groups["count"].Value + " 点伤害";
+
+            match = TaskUseWeaponToDealDamage.Match(text);
             if (match.Success)
                 return "使用" + TranslateToken(match.Groups["weapon"].Value, weaponTranslator) + "造成 "
                     + match.Groups["count"].Value + " 点伤害";
@@ -243,8 +378,12 @@ namespace SSLWeaponNameTranslator
 
         private static readonly Regex TaskGetKillsWithWeapon = CreateTaskRegex(
             @"Get (?<count>[0-9][0-9,]*) kills? (?:with|using) (?<weapon>.+)");
+        private static readonly Regex TaskUseWeaponToKill = CreateTaskRegex(
+            @"Use (?<weapon>.+?) to kill (?<count>[0-9][0-9,]*) players?");
         private static readonly Regex TaskDoDamageWithWeapon = CreateTaskRegex(
             @"(?:Do|Deal) (?<count>[0-9][0-9,]*) damage (?:with|using) (?<weapon>.+)");
+        private static readonly Regex TaskUseWeaponToDealDamage = CreateTaskRegex(
+            @"Use (?<weapon>.+?) to (?:deal|do) (?<count>[0-9][0-9,]*) damage");
         private static readonly Regex TaskGetKillsInMode = CreateTaskRegex(
             @"Get (?<count>[0-9][0-9,]*) kills? (?:in|of) (?<mode>.+)");
         private static readonly Regex TaskDoDamageInMode = CreateTaskRegex(
@@ -302,6 +441,24 @@ namespace SSLWeaponNameTranslator
             return canonicalKeys.TryGetValue(source, out string canonical) ? canonical : null;
         }
 
+        public static string ResolveWeaponDisplayTranslation(
+            string source,
+            IReadOnlyDictionary<string, string> variantTranslations,
+            IReadOnlyDictionary<string, string> canonicalKeys,
+            IDictionary<string, string> cache,
+            Func<string, string, string> lookup)
+        {
+            if (string.IsNullOrEmpty(source))
+                return source;
+
+            if (variantTranslations != null
+                && variantTranslations.TryGetValue(source, out string translated)
+                && !string.IsNullOrEmpty(translated))
+                return translated;
+
+            return source;
+        }
+
         public static string TranslateWeaponKey(
             string source,
             IReadOnlyDictionary<string, string> canonicalKeys,
@@ -318,7 +475,7 @@ namespace SSLWeaponNameTranslator
             string translated;
             try
             {
-                translated = lookup(canonical, canonical);
+                translated = lookup(canonical, source);
             }
             catch
             {

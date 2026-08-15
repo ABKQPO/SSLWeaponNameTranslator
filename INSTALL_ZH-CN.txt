@@ -7,3 +7,6 @@ The archive contains the required BepInEx\plugins\SSLWeaponNameTranslator and
 BepInEx\plugins\SSLChineseFontRuntime folders.
 
 The Chinese font file must stay beside SSLChineseFontRuntime.dll.
+The archive also contains BepInEx\config\ssl_weapon_name_zhcn.csv and the
+authoritative 442-entry weapon mapping at
+BepInEx\config\SSLWeaponNameTranslator\weapon-variant-runtime-localization.csv.
