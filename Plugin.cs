@@ -921,6 +921,9 @@ namespace SSLWeaponNameTranslator
 
         private static bool DoNotTranslateText(string text, string hierarchyPath)
         {
+            if (ChatMessagePathPolicy.ShouldPreserveText(hierarchyPath)
+                || UserGeneratedTextPathPolicy.ShouldPreserveText(hierarchyPath))
+                return true;
             if (string.IsNullOrWhiteSpace(text))
                 return false;
             string normalized = text.Trim();
