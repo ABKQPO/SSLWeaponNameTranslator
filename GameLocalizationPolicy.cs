@@ -337,6 +337,11 @@ namespace SSLWeaponNameTranslator
                 return "命中 " + match.Groups["count"].Value + " 次"
                     + TranslateToken(match.Groups["skillType"].Value, skillTypeTranslator) + "技术射击";
 
+            match = TaskLandTypedSkillshot.Match(text);
+            if (match.Success)
+                return "命中 " + match.Groups["count"].Value + " 次"
+                    + TranslateToken(match.Groups["skillType"].Value, skillTypeTranslator) + "技术射击";
+
             match = TaskGetKills.Match(text);
             if (match.Success)
                 return "击杀 " + match.Groups["count"].Value + " 名玩家";
@@ -394,6 +399,8 @@ namespace SSLWeaponNameTranslator
             @"Win (?<count>[0-9][0-9,]*) rounds? (?:in|of) (?<mode>.+)");
         private static readonly Regex TaskLandSkillshotsOfType = CreateTaskRegex(
             @"Land (?<count>[0-9][0-9,]*) skill ?shots? of type (?<skillType>.+)");
+        private static readonly Regex TaskLandTypedSkillshot = CreateTaskRegex(
+            @"Land (?<count>[0-9][0-9,]*) (?<skillType>.+?) skill ?shots?");
         private static readonly Regex TaskGetKills = CreateTaskRegex(
             @"Get (?<count>[0-9][0-9,]*) kills?");
         private static readonly Regex TaskDoDamage = CreateTaskRegex(
