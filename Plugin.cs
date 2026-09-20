@@ -714,6 +714,10 @@ namespace SSLWeaponNameTranslator
             if (text == null)
                 return null;
 
+            if (!ChatTextTranslationPolicy.ShouldTranslate(hierarchyPath)
+                || !UserGeneratedTextTranslationPolicy.ShouldTranslate(hierarchyPath))
+                return text;
+
             if (!_runtimeWeaponExported && IsWeaponPanelMarker(text))
             {
                 _runtimeWeaponExported = true;
@@ -921,9 +925,6 @@ namespace SSLWeaponNameTranslator
 
         private static bool DoNotTranslateText(string text, string hierarchyPath)
         {
-            if (ChatMessagePathPolicy.ShouldPreserveText(hierarchyPath)
-                || UserGeneratedTextPathPolicy.ShouldPreserveText(hierarchyPath))
-                return true;
             if (string.IsNullOrWhiteSpace(text))
                 return false;
             string normalized = text.Trim();
