@@ -29,6 +29,7 @@ namespace SSLWeaponNameTranslator.Tests
             AssertUserFalse("Lobby/GameSlot(Clone)/Host", "host names must not be translated");
             AssertUserFalse("Game/GameName", "user-defined game names must not be translated");
             AssertUserFalse("Room/RoomOptions/MiniMap/Name", "room names must not be translated");
+            AssertUserFalse("Title/Text", "room name editor text must not be translated");
             AssertUserFalse("Clans/ClanMessageChunk/Message", "clan messages must not be translated");
             AssertUserFalse("HubScreen_Clan/Popup/CreateNameInput", "user input fields must not be translated");
 

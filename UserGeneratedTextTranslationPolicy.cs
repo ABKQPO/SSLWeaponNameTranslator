@@ -68,6 +68,8 @@ namespace SSLWeaponNameTranslator
                 return false;
             if (ContainsSequence(segments, "RoomOptions", "MiniMap", "Name"))
                 return false;
+            if (segments.Length == 2 && ContainsSequence(segments, "Title", "Text"))
+                return false;
 
             return true;
         }
