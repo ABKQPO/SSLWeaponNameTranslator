@@ -714,7 +714,8 @@ namespace SSLWeaponNameTranslator
             if (text == null)
                 return null;
 
-            if (!ChatTextTranslationPolicy.ShouldTranslate(hierarchyPath))
+            if (!ChatTextTranslationPolicy.ShouldTranslate(hierarchyPath)
+                || !UserGeneratedTextTranslationPolicy.ShouldTranslate(hierarchyPath))
                 return text;
 
             if (!_runtimeWeaponExported && IsWeaponPanelMarker(text))

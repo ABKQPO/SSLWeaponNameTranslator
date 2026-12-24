@@ -1,4 +1,5 @@
 using System;
+using SSLWeaponNameTranslator;
 
 namespace SSLWeaponNameTranslator.Tests
 {
@@ -6,28 +7,62 @@ namespace SSLWeaponNameTranslator.Tests
     {
         private static int Main()
         {
-            AssertFalse("ResultsChat/InputText", "results chat input must not be translated");
-            AssertFalse("Canvas/Chat/Scroll View/Viewport/Content/Message", "chat history must not be translated");
-            AssertFalse("HUD/ChatBox/MessageText", "chat box messages must not be translated");
-            AssertFalse("HUD/GameChatBox/ChunkHolder/ChatChunk(Clone)/GameChatChunkMessage(Clone)",
+            AssertChatFalse("HUD/GameChatBox/GameChatChunkMessage(Clone)/Message",
                 "live game chat messages must not be translated");
-            AssertFalse("ChatBubble(Clone)/Text", "tank chat bubbles must not be translated");
-            AssertTrue("WeaponPanel/WeaponName", "weapon panel names must remain translatable");
-            AssertTrue("Options/ChatSettings/Title", "chat settings labels must remain translatable");
+            AssertChatFalse("Lobby/LobbyChatBox/LobbyChatChunkMC(Clone)/LobbyChatChunkMCMessage(Clone)/Message",
+                "lobby chat messages must not be translated");
+            AssertChatFalse("Room/ChatBox/RoomChatChunkPrefab(Clone)/RoomChatChunkMessage(Clone)/Message",
+                "room chat messages must not be translated");
+            AssertChatFalse("Tournament/ChatBox/TournamentChatChunkPrefab(Clone)/TournamentChatChunkMessage(Clone)/Message",
+                "tournament chat messages must not be translated");
+            AssertChatFalse("World/Tank(Clone)/ChatBubble(Clone)/Text",
+                "tank chat bubbles must not be translated");
+            AssertChatFalse("Results/ResultTank(Clone)/ChatBubble/Text",
+                "result chat bubbles must not be translated");
+            AssertChatFalse("Results/ResultsChat/InputText", "results chat input must not be translated");
 
-            Console.WriteLine("Chat text translation policy regression tests passed.");
+            AssertUserFalse("HUD/Tank/Username", "tank player names must not be translated");
+            AssertUserFalse("HUD/TurnTotalsSlot/Username", "turn total player names must not be translated");
+            AssertUserFalse("HUD/PlayerSlot(Clone)/Name", "player slot names must not be translated");
+            AssertUserFalse("HUD/PlayerSlot(Clone)/Clan/Tag", "clan tags must not be translated");
+            AssertUserFalse("Lobby/GameSlot(Clone)/Name", "lobby room names must not be translated");
+            AssertUserFalse("Lobby/GameSlot(Clone)/Host", "host names must not be translated");
+            AssertUserFalse("Game/GameName", "user-defined game names must not be translated");
+            AssertUserFalse("Room/RoomOptions/MiniMap/Name", "room names must not be translated");
+            AssertUserFalse("Title/Text", "room name editor text must not be translated");
+            AssertUserFalse("Clans/ClanMessageChunk/Message", "clan messages must not be translated");
+            AssertUserFalse("HubScreen_Clan/Popup/CreateNameInput", "user input fields must not be translated");
+
+            AssertChatTrue("WeaponPanel/WeaponName", "weapon panel names must remain translatable");
+            AssertChatTrue("Options/ChatSettings/Title", "chat settings labels must remain translatable");
+            AssertUserTrue("HUD/BigWeaponSlot/Name", "weapon names must remain translatable");
+            AssertUserTrue("Room/RoomOptions/MiniMap/XP", "non-user room values may remain translatable");
+
+            Console.WriteLine("Chat and user-generated text translation policy tests passed.");
             return 0;
         }
 
-        private static void AssertFalse(string hierarchyPath, string message)
+        private static void AssertChatFalse(string hierarchyPath, string message)
         {
             if (ChatTextTranslationPolicy.ShouldTranslate(hierarchyPath))
                 Fail(message);
         }
 
-        private static void AssertTrue(string hierarchyPath, string message)
+        private static void AssertChatTrue(string hierarchyPath, string message)
         {
             if (!ChatTextTranslationPolicy.ShouldTranslate(hierarchyPath))
+                Fail(message);
+        }
+
+        private static void AssertUserFalse(string hierarchyPath, string message)
+        {
+            if (UserGeneratedTextTranslationPolicy.ShouldTranslate(hierarchyPath))
+                Fail(message);
+        }
+
+        private static void AssertUserTrue(string hierarchyPath, string message)
+        {
+            if (!UserGeneratedTextTranslationPolicy.ShouldTranslate(hierarchyPath))
                 Fail(message);
         }
 

@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="ChatTextTranslationPolicyTest.cs" />
-    <Compile Include="..\ChatTextTranslationPolicy.cs" Link="ChatTextTranslationPolicy.cs" />
+    <Compile Include="../ChatTextTranslationPolicy.cs" Link="ChatTextTranslationPolicy.cs" />
+    <Compile Include="../UserGeneratedTextTranslationPolicy.cs" Link="UserGeneratedTextTranslationPolicy.cs" />
   </ItemGroup>
 </Project>

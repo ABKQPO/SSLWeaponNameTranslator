@@ -9,6 +9,7 @@
     <GameRoot Condition="'$(GameRoot)' == ''">F:\SteamLibrary\steamapps\common\ShellShock Live</GameRoot>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
     <Compile Remove="Tools\ChatTextTranslationPolicyTest.cs" />
     <Compile Remove="Tools\obj\**\*.cs" />
     <EmbeddedResource Include="weapon-variant-keys.txt" />
